@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffiq | Smart Traffic Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Traffiq: Smart Traffic Management System</h1>
+      <p>Live signal congestion, waiting time insights, and route guidance.</p>
+    </header>
+
+    <main>
+      <section class="panel map-panel">
+        <h2>Live Traffic Map</h2>
+        <div id="map"></div>
+      </section>
+
+      <section class="panel status-panel">
+        <h2>Signal Status</h2>
+        <p id="updated-at">Updating…</p>
+        <div id="signal-list"></div>
+      </section>
+
+      <section class="panel analytics-panel">
+        <h2>Traffic Analytics</h2>
+        <canvas id="trafficChart" height="220"></canvas>
+      </section>
+
+      <section class="panel admin-panel">
+        <h2>Admin Report</h2>
+        <form id="login-form">
+          <input type="text" id="username" placeholder="Username" value="admin" required />
+          <input type="password" id="password" placeholder="Password" value="admin123" required />
+          <button type="submit">Login & View Report</button>
+        </form>
+        <pre id="admin-report">Login to load secured analytics report.</pre>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
